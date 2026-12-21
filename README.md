@@ -9,7 +9,7 @@ Collect bug reports and feature ideas privately. Moderators write a separate sum
 ## Try it locally
 
 ```sh
-git clone https://github.com/rhfardin2/openfeedback.git
+git clone https://github.com/rhfardin/openfeedback.git
 cd openfeedback
 npm ci
 npm test
@@ -42,7 +42,7 @@ Set an item back to Private to remove it from the board and clear the summary. E
 
 ## Cloudflare setup
 
-[Start with Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/rhfardin2/openfeedback) or configure Wrangler yourself. The [Cloudflare setup guide](https://developers.cloudflare.com/workers/platform/deploy-buttons/) describes resource provisioning. Choose a D1 database for the DB binding and check that the deploy command is `npm run deploy`. It deploys the Worker and then applies remote migrations. Confirm the database before applying migrations.
+[Start with Deploy to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/rhfardin/openfeedback) or configure Wrangler yourself. The [Cloudflare setup guide](https://developers.cloudflare.com/workers/platform/deploy-buttons/) describes resource provisioning. Choose a D1 database for the DB binding and check that the deploy command is `npm run deploy`. It deploys the Worker and then applies remote migrations. Confirm the database before applying migrations.
 
 For manual setup, authenticate Wrangler, create a D1 database, enter its name and database_id in the D1 binding in wrangler.jsonc, then run `npm run deploy`. Set a long random ADMIN_TOKEN as a Worker secret with `npx wrangler secret put ADMIN_TOKEN` or the Cloudflare dashboard. Keep it out of source control. The inbox rejects access if the secret is missing or shorter than 24 characters. Test the public and moderator views separately.
 

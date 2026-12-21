@@ -4,7 +4,7 @@
   "description": "A moderated feedback widget and roadmap on Cloudflare Workers and D1 with private intake and public summaries.",
   "type": "module",
   "license": "MIT",
-  "repository": "github:rhfardin2/openfeedback",
+  "repository": "github:rhfardin/openfeedback",
   "engines": {
     "node": ">=24.11.0"
   },
