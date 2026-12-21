@@ -81,6 +81,7 @@ async function board() {
 function signout() {
   token = "";
   page = 0;
+  $("#filter-stage").value = "";
   $("#token").value = "";
   $("#login").hidden = false;
   $("#reports").hidden = true;
@@ -88,8 +89,22 @@ function signout() {
 }
 async function inbox() {
   const requestToken = token;
-  const rows = await api("/inbox?page=" + page);
-  if (!token || token !== requestToken) return;
+  const params = new URLSearchParams({ page: String(page) });
+  const filter = $("#filter-stage").value;
+  if (filter) params.set("stage", filter);
+  const requestedPage = page;
+  const rows = await api("/inbox?" + params);
+  if (
+    !token ||
+    token !== requestToken ||
+    requestedPage !== page ||
+    filter !== $("#filter-stage").value
+  )
+    return;
+  if (!rows.length && page > 0) {
+    page--;
+    return inbox();
+  }
   $("#login").hidden = true;
   $("#reports").hidden = false;
   $("#prev").disabled = page === 0;
@@ -180,6 +195,10 @@ $("#login").onsubmit = run(async () => {
   await inbox();
 });
 $("#logout").onclick = signout;
+$("#filter-stage").onchange = run(() => {
+  page = 0;
+  return inbox();
+});
 $("#prev").onclick = run(() => {
   page--;
   return inbox();

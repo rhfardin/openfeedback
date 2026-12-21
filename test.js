@@ -120,3 +120,20 @@ test("rejects cross-origin requests", async () => {
   );
   assert.equal(res.status, 403);
 });
+
+test("moderators filter by stage before paging without changing the public board", async (t) => {
+  const call = setup(t);
+  const id = await submit(call);
+  await call("inbox/" + id, "PATCH", publish);
+  for (let i = 0; i < 11; i++)
+    await call("reports", "POST", sample, 201, false);
+  assert.deepEqual(
+    (await call("inbox?stage=Planned")).map((r) => r.id),
+    [id],
+  );
+  assert.equal((await call("inbox?stage=Private&page=0")).length, 10);
+  assert.equal((await call("inbox?stage=Private&page=1")).length, 1);
+  assert.equal((await call("board")).length, 1);
+  await call("inbox?stage=Other", "GET", undefined, 400);
+  await call("inbox?stage=Private", "GET", undefined, 401, false);
+});

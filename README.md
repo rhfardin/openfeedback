@@ -57,3 +57,7 @@ This preview is for small, trusted pilots. Configure rate limits for submissions
 ## Contributing
 
 Add a test for inbox pagination with tied creation dates and verify the public projection never includes attachments. See [the contribution guide](CONTRIBUTING.md) and [MIT license](LICENSE).
+
+## Triage unpublished feedback
+
+Open the moderator inbox and select **Private** to work through unpublished reports. Change the stage to review planned, active or shipped work. Each change returns to page one. The authenticated endpoint accepts `GET /api/inbox?stage=Private&page=0` and filters before selecting the ten rows on a page. Omit `stage` to see all reports. The public board continues to show only published summaries.

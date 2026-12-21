@@ -54,13 +54,17 @@ async function route(req, env) {
     return reply(results);
   }
   if (admin && method === "GET" && pathname === "/api/inbox") {
+    const stage = searchParams.get("stage");
+    if (stage !== null && !stages.includes(stage)) return invalid();
     const page = Number(searchParams.get("page") || 0);
     if (!Number.isSafeInteger(page) || page < 0 || page > 100000)
       return invalid();
     return reply(
       (
         await query(
-          "SELECT * FROM reports ORDER BY created DESC,id LIMIT 10 OFFSET ?",
+          "SELECT * FROM reports WHERE (? IS NULL OR stage=?) ORDER BY created DESC,id LIMIT 10 OFFSET ?",
+          stage,
+          stage,
           page * 10,
         ).all()
       ).results,
