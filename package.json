@@ -1,0 +1,21 @@
+{
+  "name": "@rhfardin2/openfeedback",
+  "version": "0.1.0",
+  "description": "A moderated feedback widget and roadmap on Cloudflare Workers and D1 with private intake and public summaries.",
+  "type": "module",
+  "license": "MIT",
+  "repository": "github:rhfardin2/openfeedback",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "wrangler dev",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "deploy": "wrangler deploy && wrangler d1 migrations apply DB --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>OpenFeedback</title
+  ><link rel="icon" href="data:," /><link rel="stylesheet" href="/style.css" />
+  <header>
+    <strong><i>◩</i> OpenFeedback</strong>
+    <nav>
+      <button id="home">Roadmap</button><button id="admin">Moderate</button>
+    </nav>
+  </header>
+  <main>
+    <div id="notice" role="status"></div>
+    <section id="roadmap">
+      <div class="hero">
+        <div>
+          <small>COMMUNITY BOARD</small>
+          <h1>Product roadmap</h1>
+          <p>Vote for ideas and see what’s shipping.</p>
+        </div>
+        <button class="primary" id="suggest">＋ &nbsp; Give feedback</button>
+      </div>
+      <div class="columns"></div>
+    </section>
+    <section hidden id="moderation">
+      <h1>Private inbox</h1>
+      <form id="login">
+        <label
+          >Moderator token<input
+            type="password"
+            required
+            autocomplete="off"
+            id="token" /></label
+        ><button class="primary">Open inbox</button>
+      </form>
+      <div hidden id="reports">
+        <div class="row">
+          <button id="prev">Previous</button><button id="next">Next</button
+          ><button id="logout">Sign out</button>
+        </div>
+        <div id="items"></div>
+      </div>
+    </section>
+    <section id="submit" hidden>
+      <h2>Give feedback</h2>
+      <p>
+        Only moderators see your report. They can publish a separate summary.
+        Leave out personal information.
+      </p>
+      <form id="intake">
+        <label
+          >Type<select name="kind">
+            <option>Idea</option>
+            <option>Bug</option>
+          </select></label
+        >
+        <label
+          >Title<input
+            required
+            name="title"
+            maxlength="100"
+            placeholder="What could be better?"
+        /></label>
+        <label
+          >Details<textarea
+            name="details"
+            required
+            maxlength="3000"
+            rows="4"
+            placeholder="Tell us what happened or what you need."
+          ></textarea>
+        </label>
+        <label
+          >Optional screenshot<input
+            id="upload"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+        /></label>
+        <div id="redact" hidden>
+          <p>
+            Drag across private areas to cover them. Check the image before
+            sending.
+          </p>
+          <canvas aria-label="Screenshot preview"></canvas
+          ><button type="button" id="remove">Remove screenshot</button>
+        </div>
+        <div class="row">
+          <button id="cancel" type="button">Cancel</button
+          ><button class="primary">Send privately</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</html>
